@@ -1,6 +1,6 @@
 # Trace by Hand
 
-Most algorithm websites show you a film. Here **you make every move yourself**. If a move is wrong, you don't just see "wrong": you find out which idea you mixed up.
+Most algorithm websites show you a film. Here **you make every move yourself**, and the film at the end shows what you did. If a move is wrong, you don't just see "wrong": you find out which idea you mixed up.
 
 ![Dijkstra's algorithm: the wrong place is circled in red, and the text explains that this is Prim's idea](docs/dijkstra.jpg)
 
@@ -17,9 +17,12 @@ Most algorithm websites show you a film. Here **you make every move yourself**. 
 
 - **It names your mix-up.** Each algorithm knows the typical wrong ideas and what they would do next. If your move fits one, it tells you.
 - **It sets a trap.** The next problem is one where the same wrong idea fails again. Avoid the trap in two problems, and the mix-up counts as fixed.
+- **You can watch your own trace.** Every move happens on the paper: numbers slide, swap and hop. At the end you can play it all again, with your wrong moves circled in red.
 - **It fills in a trace table.** Every move adds a line, like on paper in an exam. Click a line to see that moment again.
 - **Every problem has a link.** Send it to a friend, and both of you get the same one.
 - **It works on a phone** and with the keyboard. No account, no tracking.
+
+![A film of your own trace: numbers slide into place, and a wrong move is circled in red](docs/film.gif)
 
 For binary search, insertion sort, quicksort and the hash table, you can also type in your own numbers.
 

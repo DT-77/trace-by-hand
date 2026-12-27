@@ -44,6 +44,8 @@ export interface Frame {
   rule: number;
   /** The line this move adds to the trace table… */
   row: string[];
+  /** Places the number passes on its way, for the film. The last one can be where it ends. */
+  hops?: string[];
   /** …or changes, if it belongs to the line before. */
   sameRow?: boolean;
 }

@@ -2,8 +2,9 @@ import type { Run, Topic } from "./core";
 import { load, nextMixup } from "./progress";
 import "./style.css";
 import { MAX_SEED, TOPICS, parseOwn, pickSeed, problem, topicById } from "./topics/index";
-import { h } from "./ui/dom";
+import { h, s } from "./ui/dom";
 import { exercise } from "./ui/exercise";
+import { thumb } from "./ui/thumb";
 
 const app = document.getElementById("app")!;
 const progress = load();
@@ -46,37 +47,43 @@ function home(): HTMLElement {
   const toFix = TOPICS.flatMap((t) => Object.keys(progress[t.id].mixups).map((idea) => ({ t, idea })));
   const warm = topicById("binary-search")!;
   const seed = pickSeed(warm, null);
+  const card = (t: Topic) => {
+    const picture = thumb(t);
+    return h(
+      "li",
+      {},
+      h(
+        "button",
+        { class: "topic", onclick: () => go(t, nextMixup(progress[t.id])), onpointerenter: picture.start, onpointerleave: picture.stop, onfocus: picture.start, onblur: picture.stop },
+        picture.el,
+        h("span", { class: "topic-name" }, t.name),
+        h("span", { class: "topic-does" }, t.does),
+        status(t),
+      ),
+    );
+  };
   return h(
     "main",
     { class: "home" },
     h(
       "div",
-      {},
-      h("h1", {}, "Trace by Hand"),
-      h("p", { class: "lede" }, "You make every move of the algorithm yourself. If a move is wrong, you find out which idea you mixed up."),
-      toFix.length > 0 &&
-        h(
-          "div",
-          { class: "tofix" },
-          h("h2", {}, toFix.length === 1 ? "One mix-up to fix" : `${toFix.length} mix-ups to fix`),
-          h("ul", {}, ...toFix.slice(0, 3).map(({ t, idea }) => h("li", {}, h("button", { class: "link-btn", onclick: () => go(t, idea) }, t.name), " ", t.ideas[idea].name))),
-        ),
-      ...groups.map((g) =>
-        h(
-          "section",
-          { class: "group" },
-          h("h2", {}, g),
+      { class: "top" },
+      h(
+        "div",
+        {},
+        h("h1", {}, "Trace", h("br"), "by Hand", s("svg", { class: "pen", viewBox: "0 0 320 22", "aria-hidden": "true" }, s("path", { d: "M4 13C70 5 150 4 214 8c40 2 74 5 101 3c-48 1-118 3-168 8", pathLength: 1 }))),
+        h("p", { class: "lede" }, "You make every move of the algorithm yourself. If a move is wrong, you find out which idea you mixed up."),
+        toFix.length > 0 &&
           h(
-            "ul",
-            { class: "topics" },
-            ...TOPICS.filter((t) => t.group === g).map((t) =>
-              h("li", {}, h("button", { class: "topic", onclick: () => go(t, nextMixup(progress[t.id])) }, h("span", { class: "topic-name" }, t.name), h("span", { class: "topic-does" }, t.does), status(t))),
-            ),
+            "div",
+            { class: "tofix" },
+            h("h2", {}, toFix.length === 1 ? "One mix-up to fix" : `${toFix.length} mix-ups to fix`),
+            h("ul", {}, ...toFix.slice(0, 3).map(({ t, idea }) => h("li", {}, h("button", { class: "link-btn", onclick: () => go(t, idea) }, t.name), " ", t.ideas[idea].name))),
           ),
-        ),
       ),
+      h("div", { class: "warm" }, h("p", { class: "hint" }, "Warm up here. Click a number:"), exercise(warm, problem(warm, seed), { progress, small: true, link: address(`${warm.id}/${seed}`), next: (idea) => go(warm, idea) })),
     ),
-    h("div", { class: "warm" }, h("p", { class: "hint" }, "Warm up here. Click a number:"), exercise(warm, problem(warm, seed), { progress, small: true, link: address(`${warm.id}/${seed}`), next: (idea) => go(warm, idea) })),
+    ...groups.map((g) => h("section", { class: "group" }, h("h2", {}, g), h("ul", { class: "topics" }, ...TOPICS.filter((t) => t.group === g).map(card)))),
   );
 }
 const address = (hash: string) => `${location.href.split("#")[0]}#${hash}`;

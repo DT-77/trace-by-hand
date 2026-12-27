@@ -226,6 +226,7 @@ export const searchTree: Topic = {
         slips: [...known, ...rest],
         why: `${v} is ${path.map((t) => `${v < t.v ? "smaller" : "bigger"} than ${t.v}`).join(", ")}.`,
         rule: 0,
+        hops: path.map((t) => `v${t.v}`),
         row: [`put in ${v}`, path.map((t) => t.v).join(" → "), inorder(tree).join(" ")],
       });
     }

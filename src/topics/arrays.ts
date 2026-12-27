@@ -289,6 +289,7 @@ export const hashTable: Topic = {
         slips: slips(cellId(at), { home: crowded ? cellId(home) : null, back: crowded ? cellId(back) : null, front: cellId(slot.findIndex((v, i) => v === null || i === at)), skip: crowded ? cellId(next) : null }),
         why: `${k} = ${Math.floor(k / N)} × ${N} + ${home}, so its home is place ${home}.${crowded ? ` That's taken, and the next free one is place ${at}.` : ""}`,
         rule: !crowded ? 0 : at < home ? 2 : 1,
+        hops: Array.from({ length: ((at - home + N) % N) + 1 }, (_, i) => cellId((home + i) % N)),
         row: [String(k), String(home), String(at)],
       });
     }
