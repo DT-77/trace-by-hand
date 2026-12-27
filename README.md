@@ -26,7 +26,7 @@ For binary search, insertion sort, quicksort and the hash table, you can also ty
 ## Why it works this way
 
 - A [review of 24 studies](https://www.academia.edu/15636659/A_Meta_Study_of_Algorithm_Visualization_Effectiveness) found that what students *do* with an algorithm picture matters more than what the picture shows.
-- Researchers in Finland [watched 14 students](https://icer2024.acm.org/details/icer-2024-papers/6/Students-Struggle-with-Concepts-in-Dijkstra-s-Algorithm) work through Dijkstra's algorithm and found that they mix up its basic ideas. In a [thesis from the same university](https://aaltodoc3.org.aalto.fi/items/d81f9b00-9674-4d2d-a1fe-ca6a9fd2f7c0), some students' steps looked like a different graph algorithm.
+- Researchers in Finland [watched 14 students](https://icer2024.acm.org/details/icer-2024-papers/6/Students-Struggle-with-Concepts-in-Dijkstra-s-Algorithm) work through Dijkstra's algorithm and found that they mix up its basic ideas. In a [thesis from the same university](https://aaltodoc.aalto.fi/items/d81f9b00-9674-4d2d-a1fe-ca6a9fd2f7c0), some students' steps looked like a different graph algorithm.
 
 Nobody has tested yet whether this website helps people learn.
 
